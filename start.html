@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <title>Binoko - Вибір режиму</title>
+    <style>
+        body {
+            background-color: #1a1a1a;
+            color: white;
+            font-family: Arial, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+        }
+        .choice-container {
+            text-align: center;
+            display: flex;
+            gap: 40px;
+        }
+        .card {
+            background: #333;
+            padding: 40px;
+            border-radius: 15px;
+            cursor: pointer;
+            transition: 0.3s;
+            width: 200px;
+            border: 2px solid transparent;
+        }
+        .card:hover {
+            transform: translateY(-10px);
+            border-color: #ff0000;
+        }
+        .card h2 { margin-bottom: 20px; }
+        .btn {
+            background: #ff0000;
+            color: white;
+            padding: 10px 20px;
+            text-decoration: none;
+            border-radius: 5px;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+    <div class="choice-container">
+        <div class="card" onclick="location.href='index.html'">
+            <h2>Магазин</h2>
+            <p>Переглянути товари та купити електроніку</p>
+            <br>
+            <span class="btn">Увійти</span>
+        </div>
+
+        <div class="card" onclick="enterAdmin()">
+            <h2>Адмін</h2>
+            <p>Керувати товарами, працівниками та базою</p>
+            <br>
+            <span class="btn" style="background: #555;">Керування</span>
+        </div>
+    </div>
+
+    <script>
+        function enterAdmin() {
+    let pass = prompt("Введіть пароль адміна:");
+    if (pass === "rostik123") {
+        location.href = 'admin.html'; // Відкриваємо окрему сторінку
+    } else {
+        alert("Доступ заборонено!");
+    }
+}
+    </script>
+</body>
+</html>

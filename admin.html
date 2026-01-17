@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <title>Binoko Admin - Панель управління</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        body { background: #f0f2f5; padding: 20px; font-family: Arial, sans-serif; }
+        .admin-wrapper { max-width: 1000px; margin: 0 auto; background: white; padding: 30px; border-radius: 10px; box-shadow: 0 4px 10px rgba(0,0,0,0.1); }
+        .admin-nav { display: flex; gap: 10px; border-bottom: 2px solid #eee; padding-bottom: 10px; margin-bottom: 20px; }
+        .admin-nav button { padding: 10px 20px; cursor: pointer; border: none; background: #eee; border-radius: 5px; }
+        .admin-nav button.active { background: #ff0000; color: white; }
+        .tab-content { display: none; }
+        .tab-content.active { display: block; }
+        input, select { display: block; width: 100%; padding: 10px; margin: 10px 0; border: 1px solid #ccc; border-radius: 5px; }
+        .logout-btn { background: #333 !important; color: white !important; margin-left: auto; }
+    </style>
+</head>
+<body>
+    <div class="admin-wrapper">
+        <div class="admin-nav">
+            <button onclick="openTab('products')" class="active">Товари</button>
+            <button onclick="openTab('staff')">Працівники</button>
+            <button onclick="openTab('customers')">Покупці</button>
+            <button onclick="location.href='start.html'" class="logout-btn">Вийти</button>
+        </div>
+
+       <div id="products" class="tab-content active">
+    <h2>Додати новий товар</h2>
+    <input type="text" id="p-name" placeholder="Назва товару">
+    <input type="text" id="p-price" placeholder="Ціна (грн)">
+    
+    <label for="p-file" style="display: block; margin-bottom: 5px;">Завантажити фото:</label>
+    <input type="file" id="p-file" accept="image/*">
+    
+    <button class="buy-btn" onclick="saveProduct()">Додати на сайт</button>
+    
+    <hr style="margin: 20px 0;">
+    <button onclick="clearAllProducts()" style="background: #333; color: white; border: none; padding: 10px; cursor: pointer; border-radius: 5px; width: 100%;">Видалити всі додані товари</button>
+        </div>
+
+        <div id="staff" class="tab-content">
+            <h2>Керування працівниками</h2>
+            <input type="text" placeholder="Прізвище та ім'я">
+            <select><option>Адміністратор</option><option>Менеджер</option></select>
+            <button class="buy-btn">Призначити</button>
+        </div>
+
+        <div id="customers" class="tab-content">
+            <h2>Список покупців</h2>
+            <p>Тут відображатимуться дані твоїх клієнтів.</p>
+        </div>
+    </div>
+
+    <script>
+        function openTab(tabName) {
+            document.querySelectorAll('.tab-content').forEach(tab => tab.classList.remove('active'));
+            document.querySelectorAll('.admin-nav button').forEach(btn => btn.classList.remove('active'));
+            document.getElementById(tabName).classList.add('active');
+            event.currentTarget.classList.add('active');
+        }
+
+        function saveProduct() {
+            const product = {
+                name: document.getElementById('p-name').value,
+                price: document.getElementById('p-price').value,
+                img: document.getElementById('p-img').value
+            };
+            // Зберігаємо в локальну пам'ять браузера (localStorage)
+            let products = JSON.parse(localStorage.getItem('newProducts')) || [];
+            products.push(product);
+            localStorage.setItem('newProducts', JSON.stringify(products));
+            alert("Товар збережено! Він з'явиться на головній сторінці.");
+        }
+    </script>
+</body>
+</html>
